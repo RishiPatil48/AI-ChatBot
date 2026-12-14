@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070916">
+  <title>Contexta AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-page">
+  <div class="landing-bg" aria-hidden="true">
+    <span class="landing-orb landing-orb-one"></span>
+    <span class="landing-orb landing-orb-two"></span>
+    {% include "_ambient_waves.html" %}
+  </div>
+  <main class="landing-main">
+    <section class="landing-hero">
+      <div class="landing-mark" aria-hidden="true">
+        <span class="landing-ring"></span>
+        <span class="landing-ring landing-ring-two"></span>
+        <svg viewBox="0 0 76 76" role="presentation">
+          <defs>
+            <linearGradient id="landing-logo-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8a5cff"/>
+              <stop offset="1" stop-color="#3f7bff"/>
+            </linearGradient>
+          </defs>
+          <rect width="76" height="76" rx="20" fill="url(#landing-logo-gradient)"/>
+          <ellipse cx="38" cy="40" rx="27" ry="10" transform="rotate(-28 38 40)" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>
+          <path d="M32 20c1.6 9 4 11.4 13 13-9 1.6-11.4 4-13 13-1.6-9-4-11.4-13-13 9-1.6 11.4-4 13-13z" fill="#fff"/>
+          <path d="M50 34c1 5.5 2.5 7 8 8-5.5 1-7 2.5-8 8-1-5.5-2.5-7-8-8 5.5-1 7-2.5 8-8z" fill="#e3d4ff"/>
+          <path d="M56 16c.5 2.5 1.2 3.2 3.7 3.7-2.5.5-3.2 1.2-3.7 3.7-.5-2.5-1.2-3.2-3.7-3.7 2.5-.5 3.2-1.2 3.7-3.7z" fill="#fff"/>
+        </svg>
+      </div>
+      <h1 class="landing-title" id="landing-title" aria-label="Contexta AI">Contexta AI</h1>
+    </section>
+  </main>
+  <script>
+    const title = document.getElementById("landing-title");
+    title.replaceChildren();
+    [..."Contexta AI"].forEach((character, index) => {
+      const letter = document.createElement("span");
+      letter.textContent = character === " " ? "\u00a0" : character;
+      if (index > 7) letter.className = "landing-title-gradient";
+      letter.style.animationDelay = `${0.4 + index * 0.07}s`;
+      title.append(letter);
+    });
+
+    const background = document.querySelector(".landing-bg");
+    for (let index = 0; index < 40; index += 1) {
+      const dot = document.createElement("i");
+      dot.className = "landing-dot";
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      dot.style.animationDelay = `${Math.random() * 3}s`;
+      background.append(dot);
+    }
+
+    window.setTimeout(() => {
+      window.location.replace("{{ url_for('login') }}");
+    }, 1500);
+  </script>
+  <script src="{{ url_for('static', filename='interactions.js') }}"></script>
+</body>
+</html>

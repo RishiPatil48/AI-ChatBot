@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#070916">
+  <title>{{ "Create account" if mode == "signup" else "Sign in" }} - Contexta AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+  <div class="auth-background" aria-hidden="true">
+    <span class="auth-orb auth-orb-one"></span>
+    <span class="auth-orb auth-orb-two"></span>
+    <span class="auth-floating-icon auth-icon-mountain">⛰</span>
+    <span class="auth-floating-icon auth-icon-bulb">💡</span>
+    <span class="auth-floating-icon auth-icon-user">👤</span>
+    {% include "_ambient_waves.html" %}
+  </div>
+  <svg class="auth-logo-symbol" aria-hidden="true">
+    <defs>
+      <linearGradient id="auth-logo-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8a5cff"/>
+        <stop offset="1" stop-color="#3f7bff"/>
+      </linearGradient>
+    </defs>
+    <symbol id="contexta-auth-logo" viewBox="0 0 76 76">
+      <rect width="76" height="76" rx="20" fill="url(#auth-logo-gradient)"/>
+      <ellipse cx="38" cy="40" rx="27" ry="10" transform="rotate(-28 38 40)" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>
+      <path d="M32 20c1.6 9 4 11.4 13 13-9 1.6-11.4 4-13 13-1.6-9-4-11.4-13-13 9-1.6 11.4-4 13-13z" fill="#fff"/>
+      <path d="M50 34c1 5.5 2.5 7 8 8-5.5 1-7 2.5-8 8-1-5.5-2.5-7-8-8 5.5-1 7-2.5 8-8z" fill="#e3d4ff"/>
+      <path d="M56 16c.5 2.5 1.2 3.2 3.7 3.7-2.5.5-3.2 1.2-3.7 3.7-.5-2.5-1.2-3.2-3.7-3.7 2.5-.5 3.2-1.2 3.7-3.7z" fill="#fff"/>
+    </symbol>
+  </svg>
+
+  <main class="auth-layout is-visible">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <a class="auth-brand" href="{{ url_for('index') }}" aria-label="Contexta AI home">
+        <span class="auth-brand-mark" aria-hidden="true">
+          {% if mode == "login" %}
+            <span class="landing-ring"></span>
+            <span class="landing-ring landing-ring-two"></span>
+          {% endif %}
+          <svg class="auth-logo"><use href="#contexta-auth-logo"/></svg>
+        </span>
+        <h2>Contexta AI</h2>
+      </a>
+      <h1 id="auth-title">{{ "Create account" if mode == "signup" else "Sign in" }}</h1>
+      {% if error %}
+        <p class="auth-alert error" role="alert">{{ error }}</p>
+      {% endif %}
+
+      <form class="auth-form" method="post" action="{{ url_for('signup' if mode == 'signup' else 'login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="email">Email address</label>
+        <div class="auth-field">
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254"
+                 placeholder="you@example.com" value="{{ request.form.get('email', '') }}" required>
+        </div>
+        <label for="password">Password</label>
+        <div class="auth-field password-field">
+          <input id="password" name="password" type="password"
+                 autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}"
+                 minlength="{{ 8 if mode == 'signup' else 1 }}" maxlength="128"
+                 placeholder="{{ 'At least 8 characters' if mode == 'signup' else 'Enter your password' }}" required>
+          <button class="auth-eye" type="button" data-password-toggle aria-controls="password"
+                  aria-label="Show password" aria-pressed="false" title="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path class="auth-eye-slash" d="M3 3l18 18"/>
+            </svg>
+          </button>
+        </div>
+        {% if mode == "signup" %}
+          <label for="confirm-password">Confirm password</label>
+          <div class="auth-field password-field">
+            <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password"
+                   minlength="8" maxlength="128" placeholder="Re-enter your password" required>
+            <button class="auth-eye" type="button" data-password-toggle aria-controls="confirm-password"
+                    aria-label="Show password" aria-pressed="false" title="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path class="auth-eye-slash" d="M3 3l18 18"/>
+              </svg>
+            </button>
+          </div>
+        {% endif %}
+        <button class="auth-submit" type="submit">{{ "Create account" if mode == "signup" else "Sign in" }}</button>
+      </form>
+
+      <p class="auth-switch">
+        {{ "Already have an account?" if mode == "signup" else "New to Contexta AI?" }}
+        <a href="{{ url_for('login' if mode == 'signup' else 'signup') }}">{{ "Sign in" if mode == "signup" else "Create an account" }}</a>
+      </p>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        const password = document.getElementById(toggle.getAttribute("aria-controls"));
+        const visible = password.type === "password";
+        password.type = visible ? "text" : "password";
+        toggle.querySelector(".auth-eye-slash").style.display = visible ? "none" : "";
+        toggle.setAttribute("aria-pressed", String(visible));
+        toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+        toggle.title = visible ? "Hide password" : "Show password";
+      });
+    });
+  </script>
+  <script src="{{ url_for('static', filename='interactions.js') }}"></script>
+</body>
+</html>
