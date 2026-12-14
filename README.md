@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Contexta AI
 
 A full-stack chatbot built with **Flask** and **Google Gemini** (`gemini-3.5-flash-lite`).
@@ -86,3 +87,6 @@ The local SQLite database stores account email addresses and one-way password ha
 - **"Gemini rejected the request" or "API key is invalid"**: verify that `GEMINI_API_KEY` is a valid Gemini API key and that the configured model is available to your account. The server terminal logs the diagnostic; never paste API keys into chat or source code.
 - **429 / 503**: wait a minute; the app already retries automatically.
 - **Weather says it can't reach the service**: check your internet connection.
+=======
+# AI-ChatBot
+>>>>>>> 6bbdbe600b6dd2dd042047e4ebe2a0549e1377f7
